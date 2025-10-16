@@ -1,0 +1,107 @@
+/* ShadowTrace Custom Theme (Extended for analyze.html) */
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #CADEED;  /* Light blue background */
+    color: #194569;  /* Deep blue text */
+}
+
+/* Header */
+header {
+    background-color: #041e33;
+    color: #CADEED;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #588db9;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: #CADEED;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #7aaed7;
+}
+
+/* Main Section Layout */
+main {
+    margin: 0 auto;
+    padding: 50px 20px;
+    max-width: 700px;
+}
+
+section {
+    background-color:transparent;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Intro Section */
+.intro h2,
+#otpSection h2,
+#analysisSection h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #194569;
+}
+
+.intro p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #194569;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #7aaed7;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* Button */
+button {
+    background-color: #03121e;
+    color: rgb(154, 192, 224);
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #4080b1;
+}
+
+/* Analysis Result */
+#analysisResult {
+    font-size: 18px;
+    font-style: italic;
+    margin-top: 20px;
+    color: #333;
+}

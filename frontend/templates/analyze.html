@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Digital Footprint</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylen.css') }}">
+
+
+</head>
+<body>
+    <header>
+        <h1>Analyze Your Digital Footprint</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">Analyze</a>
+            <a href="{{ url_for('results') }}">Results</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Enter Your Handle</h2>
+            <p>Provide your account handle to begin analyzing your digital footprint and security risks.</p>
+            <input type="text" id="handleInput" placeholder="Enter your account handle">
+            <button onclick="sendOTP()">Send OTP</button>
+        </section>
+        <section id="analysisSection" style="display:none;">
+            <h2>Analysis Result</h2>
+            <div id="analysisResult">Loading...</div>
+        </section>
+    </main>
+    <script>
+    function sendOTP() {
+        // Optional: you can fetch the handle value here if needed
+        const handle = document.getElementById("handleInput").value.trim();
+        if (handle === "") {
+            alert("Please enter your handle.");
+            return;
+        }
+
+        // Redirect to otp.html
+        window.location.href = "{{ url_for('otp') }}";
+    }
+</script>
+</body>
+</html>

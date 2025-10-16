@@ -1,0 +1,131 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About ShadowTrace</title>
+
+    <!-- Flask static file links -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylea.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="navigation">
+            <ul>
+                <li>
+                    <a href="#">
+                        <span class="icon"><ion-icon name="earth-outline"></ion-icon></span>
+                        <span class="title">ShadowTrace</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                        <span class="title">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('analyze') }}">
+                        <span class="icon"><ion-icon name="analytics-outline"></ion-icon></span>
+                        <span class="title">Analyze</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('results') }}">
+                        <span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span>
+                        <span class="title">Results</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('about') }}">
+                        <span class="icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+                        <span class="title">About</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <h2>About ShadowTrace</h2>
+
+        <section class="about-section">
+            <h2>What is ShadowTrace?</h2>
+            <p>
+                ShadowTrace is a digital footprint analysis tool that helps users understand their online presence
+                and the personal information they may be unknowingly sharing. In a world where data privacy and
+                cybercrime are growing concerns, being aware of your digital exposure is essential.
+            </p>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How Does It Work?</h2>
+            <p>
+                ShadowTrace analyzes public data linked to usernames or social media handles. It gathers and processes
+                metadata from various platforms to assess the visibility and sensitivity of your personal information online.
+                The tool provides insights such as:
+            </p>
+            <ul>
+                <li>Which platforms your handle appears on</li>
+                <li>Types of content associated with your profile</li>
+                <li>Potential risks or privacy leaks</li>
+                <li>Exposure level scoring based on visibility and sensitivity</li>
+            </ul>
+        </section>
+
+        <section class="importance">
+            <h2>Why Should You Care?</h2>
+            <p>
+                Every post, like, and comment adds to your digital identity. ShadowTrace empowers you to:
+            </p>
+            <ul>
+                <li>Identify potential threats to your privacy</li>
+                <li>Take control of your online narrative</li>
+                <li>Improve your digital hygiene and security practices</li>
+                <li>Reduce the risk of impersonation, social engineering, and data misuse</li>
+            </ul>
+        </section>
+
+        <section class="qa-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <details>
+                <summary>What is a digital footprint?</summary>
+                <p>
+                    Your digital footprint is the collection of data you leave behind when using the internet. This includes
+                    social media profiles, comments, posts, online shopping behavior, and more.
+                </p>
+            </details>
+
+            <details>
+                <summary>Is ShadowTrace safe to use?</summary>
+                <p>
+                    Yes, ShadowTrace respects your privacy and only analyzes publicly available data. It does not collect
+                    or store personal credentials or private messages.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I reduce my digital footprint?</summary>
+                <p>
+                    You can reduce your digital footprint by limiting the personal information you share online, adjusting
+                    privacy settings on your accounts, deleting unused accounts, and using privacy-focused tools.
+                </p>
+            </details>
+
+            <details>
+                <summary>Who can benefit from ShadowTrace?</summary>
+                <p>
+                    Anyone concerned about online privacy—students, professionals, content creators, or job seekers—can
+                    benefit from ShadowTrace’s insights to make smarter digital decisions.
+                </p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

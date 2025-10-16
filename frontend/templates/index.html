@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowTrace</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="#">
+                    <span class="icon"><ion-icon name="earth-outline"></ion-icon></span>
+                    <span class="title">ShadowTrace</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('home') }}">
+                    <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                    <span class="title">Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('analyze') }}">
+                    <span class="icon"><ion-icon name="analytics-outline"></ion-icon></span>
+                    <span class="title">Analyze</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('results') }}">
+                    <span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span>
+                    <span class="title">Results</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('about') }}">
+                    <span class="icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+                    <span class="title">About</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Top-right Button -->
+    <div class="top-right-buttons">
+        <button onclick="window.location.href='{{ url_for('login') }}'">Login</button>
+    </div>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <h2>Welcome to ShadowTrace: Your Digital Footprint Analyzer</h2>
+        <p>
+            ShadowTrace helps you uncover and analyze the parts of your online identity that are publicly visible and accessible. 
+            By examining your usernames across multiple platforms, we can identify areas where your personal information may be exposed 
+            to the public or potentially vulnerable to cyber threats.
+        </p>
+        <p>
+            Through a simple, easy-to-use interface, ShadowTrace scans and evaluates the exposure levels of your online profiles, 
+            revealing privacy risks and suggesting actionable insights to help you secure your information.
+        </p>
+        <p>
+            With ShadowTrace, you’ll gain a clearer understanding of your digital footprint and the steps you can take to ensure 
+            that your online presence remains secure.
+        </p>
+        <button id="getStartedBtn" onclick="window.location.href='{{ url_for('analyze') }}'">Get Started</button>
+    </section>
+</body>
+</html>

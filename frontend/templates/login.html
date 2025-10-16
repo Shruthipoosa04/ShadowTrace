@@ -1,0 +1,39 @@
+<!-- templates/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylein.css') }}">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <div class="form-container">
+    <form action="{{ url_for('login') }}" method="POST">
+      <h1>Login</h1>
+      <div class="input-box">
+        <input type="text" name="username" placeholder="Username" required autocomplete="username" />
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required autocomplete="current-password" />
+        <ion-icon name="lock-closed-outline"></ion-icon>
+      </div>
+      <div class="forgot-link">
+        <a href="#">Forgot password?</a>
+      </div>
+      <button class="btn">Login</button>
+      <p>or login with social platforms</p>
+      <div class="social-icons">
+        <a href="#"><ion-icon name="logo-google"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-github"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+      </div>
+      <p>Don't have an account? <a href="{{ url_for('signup_redirect') }}">Sign up</a></p>
+    </form>
+  </div>
+</body>
+</html>

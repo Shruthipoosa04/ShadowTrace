@@ -1,0 +1,103 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShadowTrace Analysis Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styler.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+
+</head>
+<body>
+  <div class="container">
+    <h1>ShadowTrace Digital Footprint Results</h1>
+
+    <!-- Profile Info -->
+    <div class="profile-section">
+      <h2>Account Info</h2>
+      <img id="profile-image" src="" alt="Profile Image" class="profile-pic" />
+      <p><strong>Account Name:</strong> <span id="account-name">Loading...</span></p>
+    </div>
+
+    <!-- Pie Chart Section -->
+    <div class="chart-section">
+      <h2>Digital Footprint Exposure</h2>
+     <canvas id="footprintChart" width="400" height="400"></canvas>
+    </div>
+
+    <button id="download-btn">Download Report</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      try {
+        const response = await fetch("/analyze-user");
+        if (!response.ok) throw new Error(`API Error! Status: ${response.status}`);
+
+        const data = await response.json();
+        console.log("ShadowTrace Data:", data);
+
+        // Load profile image and name
+        document.getElementById("account-name").textContent = data.handle || "Unknown User";
+        document.getElementById("profile-image").src = data.profile_picture || "https://via.placeholder.com/150";
+
+        // Prepare pie chart data (if not present, create mock breakdown)
+        const exposureData = data.footprint_data || {
+          "Profile Visibility": 30,
+          "Public Posts": 25,
+          "Tagged Mentions": 20,
+          "Location Tags": 15,
+          "Linked Accounts": 10
+        };
+
+        const labels = Object.keys(exposureData);
+        const values = Object.values(exposureData);
+
+        new Chart(document.getElementById("footprint-chart"), {
+          type: "pie",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "Digital Footprint Exposure",
+              data: values,
+              backgroundColor: ["#ff6384", "#36a2eb", "#ffce56", "#4bc0c0", "#9966ff"],
+              borderColor: "#fff",
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: "bottom"
+              },
+              title: {
+                display: true,
+                text: "Exposure Breakdown"
+              }
+            }
+          }
+        });
+
+        // Enable download
+        document.getElementById("download-btn").addEventListener("click", function () {
+          let report = `ShadowTrace Report\n\nAccount: ${data.handle}\n\n`;
+          for (let [key, value] of Object.entries(exposureData)) {
+            report += `${key}: ${value}%\n`;
+          }
+          const blob = new Blob([report], { type: "text/plain" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "ShadowTrace_Report.txt";
+          a.click();
+        });
+
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("account-name").textContent = "⚠ Failed to load data.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!-- templates/register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylein.css') }}">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <div class="form-container">
+    <form action="{{ url_for('register') }}" method="POST">
+      <h1>Create Account</h1>
+      <div class="input-box">
+        <input type="text" name="name" placeholder="UserName" required autocomplete="username" />
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <div class="input-box">
+        <input type="email" name="email" placeholder="Email" required autocomplete="email" />
+        <ion-icon name="mail-outline"></ion-icon>
+      </div>
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required autocomplete="new-password" />
+        <ion-icon name="lock-closed-outline"></ion-icon>
+      </div>
+      <button class="btn">Sign Up</button>
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </form>
+  </div>
+</body>
+</html>
+ 
